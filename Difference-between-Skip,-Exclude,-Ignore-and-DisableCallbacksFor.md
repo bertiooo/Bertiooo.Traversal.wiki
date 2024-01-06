@@ -2,4 +2,4 @@
 2. **Exclude**: The `Exclude()` method will cause the defined nodes not to be included in the enumerable returned by the `GetNodes()` method. But the traversal still continues on the node's descendants and also the callbacks will be invoked. 
 3. **DisableCallbacksFor**: With this method you can define nodes for which the callbacks won't be invoked. Still, the nodes will be traversed and be included in the enumerable returned by `GetNodes()`.
 4. **Ignore**: The Ignore method combines the methods `Exclude` and `DisableCallbacksFor`. Thus, the defined nodes won't be included in the enumerable 
-returned by `GetNodes()` and no callbacks will be invoked for them.
+returned by `GetNodes()` and no callbacks will be invoked for them. But the traversal for those nodes still takes place.

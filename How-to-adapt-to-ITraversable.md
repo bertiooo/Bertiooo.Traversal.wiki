@@ -63,7 +63,7 @@ and return the adapter in the `AsTraversable()` method:
 ```
 public class MyNode : ITraversalConvertible<MyNodeToTraversableAdapter, MyNode>
 {	
-	private readonly MyNodeToTraversableAdapter lazyAdapter;
+	private readonly MyNodeToTraversableAdapter adapter;
 
 	// ...
 

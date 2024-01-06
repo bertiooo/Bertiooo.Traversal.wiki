@@ -1,0 +1,5 @@
+1. **Skip**: When a node is specified to be skipped, then the node doesn't get added to the candidate selector, i.e. the node itself and its descendants won't be traversed at all. Thus, there will be no callbacks for the node and its descendants and the `GetNodes()` won't return those nodes.
+2. **Exclude**: The `Exclude()` method will cause the defined nodes not to be included in the enumerable returned by the `GetNodes()` method. But the traversal still continues on the node's descendants and also the callbacks will be invoked. 
+3. **DisableCallbacksFor**: With this method you can define nodes for which the callbacks won't be invoked. Still, the nodes will be traversed and be included in the enumerable returned by `GetNodes()`.
+4. **Ignore**: The Ignore method combines the methods `Exclude` and `DisableCallbacksFor`. Thus, the defined nodes won't be included in the enumerable 
+returned by `GetNodes()` and no callbacks will be invoked for them.

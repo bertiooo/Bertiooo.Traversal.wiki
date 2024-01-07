@@ -1,4 +1,4 @@
-Sometimes you will find it difficult to implement this interface, either because the property names of your class do not fit
+Sometimes you will find it difficult to implement the interface `ITraversable<T>`, either because the property names of your class do not fit
 or because the collection type of the children property differs from `IEnumerable<T>`. In this case, you can choose between two options:
 
 **1. Use the `AsTraversable()` extension method to define how parent and children of the node should be retrieved.**
@@ -152,4 +152,16 @@ public class EmployeeAdapter : AbstractTraversableAdapter<EmployeeAdapter, IEmpl
 		return new EmployeeAdapter(convertible);
 	}
 }
+```
+The fluent API supports callbacks for derivations:
+```
+IEnumerable<IEmployee> employees = ceo.Traverse()
+	.Exclude<Developers>()
+	.WithAction<Manager>(manager => manager.MakeDecision())
+	.WithAction<TeamLead>(teamLead => teamLead.DelegateWork())
+	.GetNodes();
+```
+Or you may want only employees of a specific type. 
+```
+IEnumerable<TeamLead> teamLeads = ceo.Descendants().OfType<TeamLead>();
 ```

@@ -5,9 +5,6 @@ or because the collection type of the children property differs from `IEnumerabl
 
 This will wrap a `DefaultTraversableAdapter` around your node. In order to retrieve the nodes later on, you must use the `Instance` property of the adapter.
 ```
-// this requires a separate namespace 
-using Bertiooo.Traversal.NonConvertible;
-
 MyNode node;
 IEnumerable<MyNode> descendants = node.AsTraversable(n => n.CustomParent, n => n.CustomChildren).Descendants().Select(x => x.Instance);
 

@@ -53,7 +53,10 @@ To use this candidate selector:
 ```
 var selector = new HighSalaryPreferredSelector();
 
-IEnumerable<Employee> employees = ceo.Traverse()
+IEnumerable<Employee> employees = ceo.Descendants(selector);
+
+// or
+employees = ceo.Traverse()
 	.Use(selector)
 	.GetNodes();
 	

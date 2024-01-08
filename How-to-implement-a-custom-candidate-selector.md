@@ -58,8 +58,10 @@ IEnumerable<Employee> employees = ceo.Descendants(selector);
 // or
 employees = ceo.Traverse()
 	.Use(selector)
+	.WithAction(employee => employee.RaiseSalary())
+	.CancelIf(() => BudgetIsEmpty())
 	.GetNodes();
 	
 // or
-ceo.Traverse(employee => employee.Raise(), selector);
+ceo.Traverse(employee => employee.RaiseSalary(), selector);
 ```

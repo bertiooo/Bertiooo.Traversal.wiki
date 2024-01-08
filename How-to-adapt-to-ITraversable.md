@@ -11,7 +11,7 @@ IEnumerable<MyNode> descendants = node.AsTraversable(n => n.CustomParent, n => n
 // or simply use the shortcut:
 descendants = node.Descendants(n => n.CustomChildren);
 ```
-In order to use the `AsTraversable()` or shortcut extensions, your class must implement the empty interface `ITraversalConvertible`, which does not require you to implement any properties or methods. It's purpose is to provide an interface as generic constraint for the extension methods, as an extension method for any class would be bad practice. If for some reason, you can not implement this interface on the class you want to traverse, then I recommend to copy the contents of [TraversableConvertibleExtensions.cs](https://github.com/bertiooo/Bertiooo.Traversal/blob/master/Traversal/TraversalConvertibleExtensions.cs) into your own project and override the generic constraints as you wish.
+In order to use the `AsTraversable()` or shortcut extensions, your class must implement the empty interface `ITraversalConvertible`, which does not require you to implement any properties or methods. Its purpose is to provide an interface as generic constraint for the extension methods, as an extension method for any class would be bad practice. If for some reason, you can not implement this interface on the class you want to traverse, then I recommend to copy the contents of [TraversalConvertibleExtensions.cs](https://github.com/bertiooo/Bertiooo.Traversal/blob/master/Traversal/TraversalConvertibleExtensions.cs) into your own project and override the generic constraints as you wish.
 
 **2. Implement the `ITraversalConvertible<TAdapter, TInstance>` interface by defining an `AsTraversable()` method in your node class.**
 

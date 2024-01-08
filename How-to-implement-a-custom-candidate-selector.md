@@ -1,6 +1,6 @@
 There are other ways to traverse a hierarchy than in depth-first or breadth-first order. To accomplish this, you must provide a custom candidate selector to the traverse extension methods. 
 
-As an example, we want to traverse an employee hierarchy where employees with higher salaries will be preferred in the order of traversal. The general direction of traversal will still be from top to bottom, but the more children get added to the candidate selector, the more the order of visited nodes will change.
+As an example, we want to traverse an employee hierarchy where employees with higher skills will be preferred in the order of traversal. The general direction of traversal will still be from top to bottom, but the more children get added to the candidate selector, the more the order of visited nodes will change.
 
 Here is what the candidate selector could look like:
 
@@ -9,13 +9,13 @@ using Bertiooo.Traversal.Selectors;
 using System.Collections.Generic;
 using System.Linq;
 
-internal class HighSalaryPreferredSelector : ICandidateSelector<Employee>
+internal class HighSkillsPreferredSelector : ICandidateSelector<Employee>
 {
 	private readonly SortedSet<Employee> sortedEmployees;
 
-	public HighSalaryPreferredSelector()
+	public HighSkillsPreferredSelector()
 	{
-		var comparer = new EmployeeSalaryComparer();
+		var comparer = new EmployeeSkillsComparer();
 		sortedEmployees = new SortedSet<Employee>(comparer);
 	}
 
@@ -40,18 +40,18 @@ internal class HighSalaryPreferredSelector : ICandidateSelector<Employee>
 	}
 }
 
-internal class EmployeeSalaryComparer : IComparer<Employee>
+internal class EmployeeSkillsComparer : IComparer<Employee>
 {
 	public int Compare(Employee x, Employee y)
 	{
-		// we want higher salaries to be ordered first
-		return x.Salary.CompareTo(y.Salary) * -1;
+		// we want higher skills to be ordered first
+		return x.SkillFactor.CompareTo(y.SkillFactor) * -1;
 	}
 }
 ```
 To use this candidate selector:
 ```
-var selector = new HighSalaryPreferredSelector();
+var selector = new HighSkillsPreferredSelector();
 
 IEnumerable<Employee> employees = ceo.Descendants(selector);
 

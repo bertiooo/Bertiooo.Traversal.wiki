@@ -14,9 +14,7 @@ IEnumerable<MyNode> descendants = node.AsTraversable(n => n.CustomParent, n => n
 // or simply use the shortcut:
 descendants = node.Descendants(n => n.CustomChildren);
 ```
-
-The "non-convertible" extensions are extensions on any class and will be suggested by the code editor on any class.
-This can be sort of annoying. Consider using the second method instead.
+In order to use the `AsTraversable()` or shortcut extensions, your class must implement the empty interface `ITraversalConvertible`, which does not require you to implement any properties or methods. It's purpose is to provide an interface as generic constraint for the extension methods, as an extension method for any class would be bad practice. If for some reason, you can not implement this interface on the class you want to traverse, then I recommend to copy the contents of [TraversableConvertibleExtensions.cs](https://github.com/bertiooo/Bertiooo.Traversal/blob/master/Traversal/TraversalConvertibleExtensions.cs) into your own project and override the generic constraints as you wish.
 
 **2. Implement the `ITraversalConvertible<TAdapter, TInstance>` interface by defining an `AsTraversable()` method in your node class.**
 
@@ -156,12 +154,14 @@ public class EmployeeAdapter : AbstractTraversableAdapter<EmployeeAdapter, IEmpl
 The fluent API supports callbacks for derivations:
 ```
 IEnumerable<IEmployee> employees = ceo.Traverse()
-	.Exclude<Developers>()
-	.WithAction<Manager>(manager => manager.MakeDecision())
+	.Exclude<Developer>()
+	.WithAction<Manager>(manager => manager.MakeDecisions())
 	.WithAction<TeamLead>(teamLead => teamLead.DelegateWork())
 	.GetNodes();
 ```
 Or you may want only employees of a specific type. 
 ```
+using System.Linq;
+
 IEnumerable<TeamLead> teamLeads = ceo.Descendants().OfType<TeamLead>();
 ```

@@ -91,13 +91,13 @@ If you need access to the derived adapter during traversal, you can make use of 
 Assume you have several classes that relate to each other, but not in a recursive way. Then you probably want to implement an adapter that handles a common interface for them.
 
 ```
-public class EmployeeAdapter : AbstractTraversableAdapter<EmployeeAdapter, IEmployee>
+public class EmployeeAdapter : AbstractTraversableAdapter<Employee>
 {
-	public EmployeeAdapter(IEmployee convertible) : base(convertible)
+	public EmployeeAdapter(Employee convertible) : base(convertible)
 	{
 	}
 
-	protected override IEmployee ParentInstance
+	protected override Employee ParentInstance
 	{
 		get
 		{
@@ -121,7 +121,7 @@ public class EmployeeAdapter : AbstractTraversableAdapter<EmployeeAdapter, IEmpl
 		}
 	}
 
-	protected override IEnumerable<IEmployee> ChildInstances
+	protected override IEnumerable<Employee> ChildInstances
 	{
 		get
 		{
@@ -137,7 +137,7 @@ public class EmployeeAdapter : AbstractTraversableAdapter<EmployeeAdapter, IEmpl
 					return teamLead.Developers;
 					
 				case Developer developer:
-					return Enumerable.Empty<IEmployee>();
+					return Enumerable.Empty<Employee>();
 					
 				default:
 					throw new NotImplementedException();
@@ -145,7 +145,7 @@ public class EmployeeAdapter : AbstractTraversableAdapter<EmployeeAdapter, IEmpl
 		}
 	}
 
-	protected override EmployeeAdapter CreateAdapter(IEmployee convertible)
+	protected override AbstractTraversableAdapter<Employee> CreateAdapter(Employee convertible)
 	{
 		return new EmployeeAdapter(convertible);
 	}

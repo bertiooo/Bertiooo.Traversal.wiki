@@ -13,18 +13,18 @@ descendants = node.Descendants(n => n.CustomChildren);
 ```
 In order to use the `AsTraversable()` or shortcut extensions, your class must implement the empty interface `ITraversalConvertible`, which does not require you to implement any properties or methods. Its purpose is to provide an interface as generic constraint for the extension methods, as an extension method for any class would be bad practice. If for some reason, you can not implement this interface on the class you want to traverse, then I recommend to copy the contents of [TraversalConvertibleExtensions.cs](https://github.com/bertiooo/Bertiooo.Traversal/blob/master/Traversal/TraversalConvertibleExtensions.cs) into your own project and override the generic constraints as you wish.
 
-**2. Implement the `ITraversalConvertible<TAdapter, TInstance>` interface by defining an `AsTraversable()` method in your node class.**
+**2. Implement the `ITraversalConvertible<TInstance>` interface by defining an `AsTraversable()` method in your node class.**
 
 ```
-public class MyNode : ITraversalConvertible<DefaultTraversableAdapter<MyNode>, MyNode>
+public class MyNode : ITraversalConvertible<MyNode>
 {
-	private readonly DefaultTraversableAdapter<MyNode> adapter;
+	private AbstractTraversableAdapter<MyNode>? adapter;
 
 	public MyNode? CustomParent { get; set; }
 
 	public IList<MyNode> CustomChildren { get; set; } = new List<MyNode>();
 
-	public DefaultTraversableAdapter<MyNode> AsTraversable()
+	public AbstractTraversableAdapter<MyNode> AsTraversable()
 	{
 		// lazy instantiation
 		if(adapter == null)
@@ -38,7 +38,7 @@ public class MyNode : ITraversalConvertible<DefaultTraversableAdapter<MyNode>, M
 ```
 You can also define your own adapter by deriving from `AbstractTraversableAdapter`. This abstract adapter will take care of caching already instantiated adapters, so you don't need to worry about this in `CreateAdapter()`. 
 ```
-public class MyNodeToTraversableAdapter : AbstractTraversableAdapter<MyNodeToTraversableAdapter, MyNode>
+public class MyNodeToTraversableAdapter : AbstractTraversableAdapter<MyNode>
 {
 	public MyNodeToTraversableAdapter(MyNode node) : base(node)
 	{
@@ -48,7 +48,7 @@ public class MyNodeToTraversableAdapter : AbstractTraversableAdapter<MyNodeToTra
 
 	protected override IEnumerable<MyNode> ChildInstances => this.Instance.CustomChildren;
 
-	protected override MyNodeToTraversableAdapter CreateAdapter(MyNode convertible)
+	protected override AbstractTraversableAdapter<MyNode> CreateAdapter(MyNode convertible)
 	{
 		return new MyNodeToTraversableAdapter(convertible);
 	}
@@ -56,13 +56,13 @@ public class MyNodeToTraversableAdapter : AbstractTraversableAdapter<MyNodeToTra
 ```
 and return the adapter in the `AsTraversable()` method:
 ```
-public class MyNode : ITraversalConvertible<MyNodeToTraversableAdapter, MyNode>
+public class MyNode : ITraversalConvertible<MyNode>
 {	
-	private readonly MyNodeToTraversableAdapter adapter;
+	private AbstractTraversableAdapter<MyNode> adapter;
 
 	// ...
 
-	public MyNodeToTraversableAdapter AsTraversable()
+	public AbstractTraversableAdapter<MyNode> AsTraversable()
 	{
 		// lazy instantiation
 		if(adapter == null)
@@ -83,6 +83,8 @@ IEnumerable<MyNode> descendants = node.AsTraversable().Descendants().Select(x =>
 ```
 descendants = node.Descendants();
 ```
+If you need access to the derived adapter during traversal, you can make use of the `ITraversalConvertible<TAdapter, TInstance>` interface and create an adapter deriving from `AbstractTraversableAdapter<TAdapter, TInstance>`.
+
 ### Adapter for heterogeneous class hierarchies
 
 Assume you have several classes that relate to each other, but not in a recursive way. Then you probably want to implement an adapter that handles a common interface for them.

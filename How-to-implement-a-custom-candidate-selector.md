@@ -56,11 +56,11 @@ var selector = new HighSkillsPreferredSelector();
 IEnumerable<Employee> employees = ceo.Descendants(selector);
 
 // or
-employees = ceo.Traverse()
+ceo.Traverse()
 	.Use(selector)
 	.WithAction(employee => employee.RaiseSalary())
 	.CancelIf(() => BudgetIsEmpty())
-	.GetNodes();
+	.Execute();
 	
 // or
 ceo.Traverse(employee => employee.RaiseSalary(), selector);

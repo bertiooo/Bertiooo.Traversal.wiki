@@ -87,3 +87,5 @@ IEnumerable<Node> descendants = node.Descendants(selector);
 node.Traverse().Use(selector).WithAction(...).Execute();
 node.Traverse(node => node.DoSomething(), selector);
 ```
+When an adapter is involved (see [How to adapt to ITraversable](https://github.com/bertiooo/Bertiooo.Traversal/wiki/How-to-adapt-to-ITraversable)), then the selector is wrapped in an `AdapterSelector` which uses a dictionary to map the adapters with the instances (see [AdapterSelector.cs](https://github.com/bertiooo/Bertiooo.Traversal/blob/master/Traversal/Selectors/AdapterSelector.cs)). This can have negative impact on your performance, depending on the scale of your hierarchy and the required performance of your application. 
+To resolve this, either use the first or second method, or implement a candidate selector for the adapter (not for the node itself) and hand it over as parameter while explicitly calling `AsTraversable()` to work with the adapter instead of the node.

@@ -12,6 +12,7 @@ IEnumerable<Node> descendants = node.Descendants(TraversalMode.DepthFirst);
 node.Traverse().Use(TraversalMode.BreadthFirst).WithAction(...).Execute();
 node.Traverse(node => node.DoSomething(), TraversalMode.DepthFirst);
 ```
+Due to the nature of the depth first implementation (internally a stack is used to add and retrieve nodes during traversal), by default, the order of the nodes being traversed is reversed. You can change this behaviour by using the method `ReverseOrder()` on the fluent API.
 
 **2. Define an `IComparer<Node>`**
 

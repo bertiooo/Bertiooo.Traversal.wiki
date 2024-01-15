@@ -57,7 +57,17 @@ using System.Linq;
 
 internal class NodesOrderedByCustomDataStructureSelector : ICandidateSelector<Node>
 {
-	private readonly CustomDataStructure<Node> sortedNodes = new CustomDataStructure<Node>();
+	private readonly CustomDataStructure<Node> sortedNodes;
+
+	public NodesOrderedByCustomDataStructureSelector() 
+	{
+		sortedNodes = new CustomDataStructure<Node>();
+	}
+	
+	public NodesOrderedByCustomDataStructureSelector(IEnumerable<Node> nodes) 
+	{
+		sortedNodes = new CustomDataStructure<Node>(nodes);
+	}
 
 	public bool HasItems => sortedNodes.Count > 0;
 
@@ -77,6 +87,11 @@ internal class NodesOrderedByCustomDataStructureSelector : ICandidateSelector<No
 	public void Reset()
 	{
 		sortedNodes.Clear();
+	}
+
+	public object Clone()
+	{
+		return new NodesOrderedByCustomDataStructureSelector(sortedNodes);
 	}
 }
 ```

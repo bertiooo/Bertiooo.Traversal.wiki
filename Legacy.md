@@ -1,1 +1,0 @@
-Subpages contain documentation for older version of the traversal library.
